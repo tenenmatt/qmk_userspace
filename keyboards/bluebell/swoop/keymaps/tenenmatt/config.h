@@ -1,0 +1,4 @@
+// tap-hold configurations
+#define TAPPING_TERM 220
+#define FLOW_TAP_TERM 150
+#define CHORDAL_HOLD
