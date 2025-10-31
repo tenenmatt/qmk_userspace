@@ -138,3 +138,21 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                     _______, _______, _______,         _______, _______, _______
 ),
 };
+
+#ifdef RGBLIGHT_ENABLE
+void keyboard_post_init_user() {
+    rgblight_enable_noeeprom();
+    rgblight_sethsv_noeeprom(180, 255, 255);
+    rgblight_mode_noeeprom(RGBLIGHT_MODE_BREATHING);
+}
+#endif
+
+#ifdef OLED_ENABLE
+void oled_task_user(void) {
+    if (is_keyboard_left()) {
+        oled_write_P(PSTR("Left"), false);
+    } else {
+        oled_write_P(PSTR("Right"), false);
+    }
+}
+#endif
