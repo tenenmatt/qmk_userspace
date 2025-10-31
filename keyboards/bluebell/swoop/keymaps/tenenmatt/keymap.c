@@ -15,6 +15,20 @@
  */
 #include QMK_KEYBOARD_H
 
+#define I_NUM LT(NUM, KC_I)
+#define X_NAV LT(NAV, KC_X)
+
+// homerow mods abbreviations
+#define ALT_SCLN LALT_T(KC_SCLN)
+#define GUI_Q LGUI_T(KC_Q)
+#define SFT_J LSFT_T(KC_J)
+#define CTL_K LCTL_T(KC_K)
+
+#define CTL_M RCTL_T(KC_M)
+#define SFT_W RSFT_T(KC_W)
+#define GUI_V RGUI_T(KC_V)
+#define ALT_Z LALT_T(KC_Z)
+
 enum layers {
     BASE,
     RH,
@@ -29,9 +43,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * ,---------------------------------.     ,----------------------------------.
  * |  '  |   ,  |   .  |   P  |   Y  |     |   F  |   G  |   C  |   R  |   L  |
  * |-----+------+------+------+------|     |------+------+------+------+------|
- * |  A  |   O  |   E  |   U  |   I  |     |   D  |   H  |   T  |   N  |   S  |
+ * |  A  |   O  |   E  |   U  |I(NUM)|     |   D  |   H  |   T  |   N  |   S  |
  * |-----+------+------+------+------|     ,------+------+------+------+------|
- * |  ;  |   Q  |   J  |   K  |   X  |     |   B  |   M  |   W  |   V  |   Z  |
+ * |  ;  |   Q  |   J  |   K  |X(NAV)|     |   B  |   M  |   W  |   V  |   Z  |
  * `------------+------+------+------|     |------+------+------+-------------'
  *              | esc  | tab  | l(rh)|     | l(lh)| Spc  | shft |
  *              `--------------------'     `--------------------'
@@ -39,8 +53,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [BASE] = LAYOUT_split_3x5_3(
   KC_QUOT, KC_COMM,  KC_DOT,   KC_P,     KC_Y,         KC_F,     KC_G,     KC_C,     KC_R,     KC_L,
-  KC_A,    KC_O,     KC_E,     KC_U,     KC_I,         KC_D,     KC_H,     KC_T,     KC_N,     KC_S,
-  KC_SCLN, KC_Q,     KC_J,     KC_K,     KC_X,         KC_B,     KC_M,     KC_W,     KC_V,     KC_Z,
+  KC_A,    KC_O,     KC_E,     KC_U,     I_NUM,        KC_D,     KC_H,     KC_T,     KC_N,     KC_S,
+  ALT_SCLN, GUI_Q,   SFT_J,    CTL_K,    X_NAV,        KC_B,     CTL_M,    SFT_W,    GUI_V,    ALT_Z,
                      KC_ESC,   KC_TAB,   OSL(RH),      OSL(LH),  KC_SPC,   KC_LSFT
 ),
 
