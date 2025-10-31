@@ -148,11 +148,12 @@ void keyboard_post_init_user() {
 #endif
 
 #ifdef OLED_ENABLE
-void oled_task_user(void) {
+bool oled_task_user(void) {
     if (is_keyboard_left()) {
         oled_write_P(PSTR("Left"), false);
     } else {
         oled_write_P(PSTR("Right"), false);
     }
+    return false;
 }
 #endif
