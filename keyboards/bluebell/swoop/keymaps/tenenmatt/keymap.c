@@ -154,6 +154,12 @@ bool oled_task_user(void) {
     } else {
         oled_write_P(PSTR("Right"), false);
     }
+    oled_write_P(PSTR("\n"), false);
+    if (is_keyboard_master()) {
+        oled_write_P(PSTR("Primary"), false);
+    } else {
+        oled_write_P(PSTR("Not primary"), false);
+    }
     return false;
 }
 #endif
