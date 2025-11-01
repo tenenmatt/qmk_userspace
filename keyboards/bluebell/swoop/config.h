@@ -15,8 +15,8 @@
  */
 #pragma once
 
-//#define EE_HANDS
-#define MASTER_LEFT
+#define EE_HANDS
+//#define MASTER_LEFT
 #define SOFT_SERIAL_PIN D2
 
 // OLED driver
