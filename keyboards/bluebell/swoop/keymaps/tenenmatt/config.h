@@ -6,3 +6,4 @@
 #define CHORDAL_HOLD
 
 #define RGBLIGHT_ANIMATIONS
+#define RGBLIGHT_SPLIT
