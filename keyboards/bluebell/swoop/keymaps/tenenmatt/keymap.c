@@ -18,6 +18,9 @@
 #define I_NUM LT(NUM, KC_I)
 #define X_NAV LT(NAV, KC_X)
 
+// one-shot shift
+#define ONE_SFT OSM(MOD_LSFT)
+
 // homerow mods abbreviations
 #define ALT_SCLN LALT_T(KC_SCLN)
 #define GUI_Q LGUI_T(KC_Q)
@@ -55,7 +58,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   KC_QUOT, KC_COMM,  KC_DOT,   KC_P,     KC_Y,         KC_F,     KC_G,     KC_C,     KC_R,     KC_L,
   KC_A,    KC_O,     KC_E,     KC_U,     I_NUM,        KC_D,     KC_H,     KC_T,     KC_N,     KC_S,
   ALT_SCLN, GUI_Q,   SFT_J,    CTL_K,    X_NAV,        KC_B,     CTL_M,    SFT_W,    GUI_V,    ALT_Z,
-                     KC_ESC,   KC_TAB,   OSL(RH),      OSL(LH),  KC_SPC,   KC_LSFT
+                     KC_ESC,   KC_TAB,   OSL(RH),      OSL(LH),  KC_SPC,   ONE_SFT
 ),
 
 /*
