@@ -152,12 +152,35 @@ void keyboard_post_init_user() {
 
 #ifdef OLED_ENABLE
 bool oled_task_user(void) {
+    // layer status
+    oled_write_P(PSTR("Layer: "), false);
+    switch (get_highest_layer(layer_state)) {
+        case BASE:
+            oled_write_ln_P(PSTR("Base"), false);
+            break;
+        case RH:
+            oled_write_ln_P(PSTR("Right"), false);
+            break;
+        case LH:
+            oled_write_ln_P(PSTR("Left"), false);
+            break;
+        case NUM:
+            oled_write_ln_P(PSTR("Numeric"), false);
+            break;
+        case NAV:
+            oled_write_ln_P(PSTR("Navigation"), false);
+            break;
+        default:
+            oled_write_ln_P(PSTR("Undefined"), false);
+    }
+
+    // show hand, primary status
     if (is_keyboard_left()) {
         oled_write_P(PSTR("Left"), false);
     } else {
         oled_write_P(PSTR("Right"), false);
     }
-    oled_write_P(PSTR("\n"), false);
+    oled_write_P(PSTR(" | "), false);
     if (is_keyboard_master()) {
         oled_write_P(PSTR("Primary"), false);
     } else {
