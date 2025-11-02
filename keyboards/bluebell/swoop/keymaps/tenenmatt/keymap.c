@@ -66,7 +66,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * ,---------------------------------.     ,----------------------------------.
  * |     |      |dt_up |dt_dn |dt_pr |     |   ^  |   &  |   *  |   (  |   )  |
  * |-----+------+------+------+------|     |------+------+------+------+------|
- * |     |      |      |      |      |     |   _  |   ?  |   +  |   {  |   }  |
+ * |mode |on/off| hue  | sat  | brt  |     |   _  |   ?  |   +  |   {  |   }  |
  * |-----+------+------+------+------|     ,------+------+------+------+------|
  * |     |      |      | esc  |      |     |   ~  |   "  |   |  |   [  |   ]  |
  * `------------+------+------+------|     |------+------+------+-------------'
@@ -76,7 +76,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 [RH] = LAYOUT_split_3x5_3(
   _______, _______, DT_UP,   DT_DOWN, DT_PRNT,         KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN,
-  _______, _______, _______, _______, _______,         KC_UNDS, KC_QUES, KC_PLUS, KC_LCBR, KC_RCBR,
+  UG_NEXT, UG_TOGG, UG_HUEU, UG_SATU, UG_VALU,         KC_UNDS, KC_QUES, KC_PLUS, KC_LCBR, KC_RCBR,
   _______, _______, _______, KC_ESC,  _______,         KC_TILD, KC_DQUO, KC_PIPE, KC_LBRC, KC_RBRC,
                     _______, _______, _______,         _______, KC_BSPC, _______
 ),
