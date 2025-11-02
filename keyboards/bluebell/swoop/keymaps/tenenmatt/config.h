@@ -5,7 +5,8 @@
 #define FLOW_TAP_TERM 150
 #define CHORDAL_HOLD
 
-#define RGBLIGHT_ANIMATIONS
+// RGBLIGHT_ANIMATIONS is deprecated, remove according to `qmk info`
+// #define RGBLIGHT_ANIMATIONS
 #define RGBLIGHT_SPLIT
 
 #define SPLIT_LED_STATE_ENABLE

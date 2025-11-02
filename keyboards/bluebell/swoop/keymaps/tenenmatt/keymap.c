@@ -141,9 +141,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 #ifdef RGBLIGHT_ENABLE
 void keyboard_post_init_user() {
-    rgblight_enable_noeeprom();
-    rgblight_sethsv_noeeprom(180, 255, 255);
-    rgblight_mode_noeeprom(RGBLIGHT_MODE_BREATHING);
+    // rgblight_enable_noeeprom();
+    // rgblight_sethsv_noeeprom(180, 255, 255);
+    // rgblight_mode_noeeprom(RGBLIGHT_MODE_BREATHING);
 }
 #endif
 
