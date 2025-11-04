@@ -18,3 +18,6 @@
 // set bootmagic key for right side (top right)
 #define BOOTMAGIC_ROW_RIGHT 4
 #define BOOTMAGIC_COLUMN_RIGHT 4
+
+// caps-word with double-shift
+#define DOUBLE_TAP_SHIFT_TURNS_ON_CAPS_WORD
