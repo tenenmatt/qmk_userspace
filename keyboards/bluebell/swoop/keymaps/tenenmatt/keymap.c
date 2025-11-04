@@ -152,6 +152,8 @@ void keyboard_post_init_user() {
 
 #ifdef OLED_ENABLE
 bool oled_task_user(void) {
+    uint8_t mod_state;
+
     // layer status
     oled_write_P(PSTR("Layer: "), false);
     switch (get_highest_layer(layer_state)) {
@@ -182,10 +184,34 @@ bool oled_task_user(void) {
     }
     oled_write_P(PSTR(" | "), false);
     if (is_keyboard_master()) {
-        oled_write_P(PSTR("Primary"), false);
+        oled_write_ln_P(PSTR("Primary"), false);
     } else {
-        oled_write_P(PSTR("Not primary"), false);
+        oled_write_ln_P(PSTR("Not primary"), false);
     }
+
+    // modifier status
+    if (is_keyboard_master()) {
+        mod_state = get_mods();
+        oled_write_P(PSTR("Mods: "), false);
+
+        oled_write(mod_state & MOD_MASK_ALT ? "A" : "-",
+                   false);
+        oled_write(mod_state & MOD_MASK_GUI ? "G" : "-",
+                   false);
+        oled_write(mod_state & MOD_MASK_SHIFT ? "S" : "-",
+                   false);
+        oled_write(mod_state & MOD_MASK_CTRL ? "C" : "-",
+                   false);
+
+        // also show caps-word status
+        if (is_caps_word_on()) {
+            oled_write_P(PSTR(" (word)"), false);
+        }
+
+        // make sure we end the line
+        oled_write_P(PSTR("\n"), false);
+    }
+
     return false;
 }
 #endif
