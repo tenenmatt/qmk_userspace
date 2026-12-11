@@ -146,8 +146,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 // Chordal Hold needs to know which hand each key belongs to. The Atreus is a
 // unibody board, so spell it out: left 6 columns are 'L', right 6 are 'R'.
 const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
-  'L', 'L', 'L', 'L', 'L',                     'R', 'R', 'R', 'R', 'R',
-  'L', 'L', 'L', 'L', 'L',                     'R', 'R', 'R', 'R', 'R',
+  'L', 'L', 'L', 'L', 'L',                'R', 'R', 'R', 'R', 'R',
+  'L', 'L', 'L', 'L', 'L',                'R', 'R', 'R', 'R', 'R',
   'L', 'L', 'L', 'L', 'L', 'L',      'R', 'R', 'R', 'R', 'R', 'R',
   'L', 'L', 'L', 'L', 'L', 'L',      'R', 'R', 'R', 'R', 'R', 'R'
 );
