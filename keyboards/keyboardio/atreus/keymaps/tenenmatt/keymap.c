@@ -4,8 +4,9 @@
 // The Atreus has 44 keys vs. the Swoop's 36. Mapping:
 //   - the 3x5 alpha block is identical
 //   - the innermost 3 keys of each bottom row are the Swoop thumb keys
-//   - the outer 3 keys of each bottom row and the two "top" thumb keys
-//     (between the halves, one row up) are unassigned for now
+//   - the left bottom-row index key mirrors the right one as one-shot shift
+//   - the "top" thumb keys (between the halves, one row up) are esc / caps-word
+//   - the outer 3 keys of each bottom row are unassigned for now
 #include QMK_KEYBOARD_H
 
 #define I_NUM LT(NUM, KC_I)
@@ -13,6 +14,10 @@
 
 // one-shot shift
 #define ONE_SFT OSM(MOD_LSFT)
+
+// bootloader: does nothing on tap, jumps to the bootloader when held past
+// the tapping term (see process_record_user)
+#define BOOT_HLD LT(0, KC_NO)
 
 // homerow mods abbreviations
 #define ALT_SCLN LALT_T(KC_SCLN)
@@ -41,23 +46,23 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * |------+------+------+------+------|                |------+------+------+------+------|
  * |  A   |   O  |   E  |   U  |I(NUM)|                |   D  |   H  |   T  |   N  |   S  |
  * |------+------+------+------+------+------.  ,------+------+------+------+------+------|
- * |;(opt)|Q(cmd)|J(sft)|K(ctl)|X(NAV)|      |  |      |   B  |M(ctl)|W(sft)|V(cmd)|Z(alt)|
+ * |;(opt)|Q(cmd)|J(sft)|K(ctl)|X(NAV)| esc  |  | cw   |   B  |M(ctl)|W(sft)|V(cmd)|Z(alt)|
  * |------+------+------+------+------+------|  |------+------+------+------+------+------|
- * |      |      |      | esc  | tab  | l(rh)|  | l(lh)| Spc  | shft |      |      |      |
+ * |      |      |      | shft | tab  | l(rh)|  | l(lh)| Spc  | shft |      |      |      |
  * `-----------------------------------------'  `-----------------------------------------'
  */
 
 [BASE] = LAYOUT(
   KC_QUOT,  KC_COMM, KC_DOT,  KC_P,    KC_Y,                         KC_F,    KC_G,    KC_C,    KC_R,    KC_L,
   KC_A,     KC_O,    KC_E,    KC_U,    I_NUM,                        KC_D,    KC_H,    KC_T,    KC_N,    KC_S,
-  ALT_SCLN, GUI_Q,   SFT_J,   CTL_K,   X_NAV,   XXXXXXX,   XXXXXXX,  KC_B,    CTL_M,   SFT_W,   GUI_V,   ALT_Z,
-  XXXXXXX,  XXXXXXX, XXXXXXX, KC_ESC,  KC_TAB,  OSL(RH),   OSL(LH),  KC_SPC,  ONE_SFT, XXXXXXX, XXXXXXX, XXXXXXX
+  ALT_SCLN, GUI_Q,   SFT_J,   CTL_K,   X_NAV,   KC_ESC,    CW_TOGG,  KC_B,    CTL_M,   SFT_W,   GUI_V,   ALT_Z,
+  XXXXXXX,  XXXXXXX, XXXXXXX, ONE_SFT, KC_TAB,  OSL(RH),   OSL(LH),  KC_SPC,  ONE_SFT, XXXXXXX, XXXXXXX, XXXXXXX
 ),
 
 /*
  * RH
  * ,----------------------------------.                ,----------------------------------.
- * |      |      |dt_up |dt_dn |dt_pr |                |   ^  |   &  |   *  |   (  |   )  |
+ * | BOOT |      |dt_up |dt_dn |dt_pr |                |   ^  |   &  |   *  |   (  |   )  |
  * |------+------+------+------+------|                |------+------+------+------+------|
  * |      |      |      |      |      |                |   _  |   ?  |   +  |   {  |   }  |
  * |------+------+------+------+------+------.  ,------+------+------+------+------+------|
@@ -65,11 +70,13 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * |------+------+------+------+------+------|  |------+------+------+------+------+------|
  * |      |      |      |      |      |      |  |      | bspc |      |      |      |      |
  * `-----------------------------------------'  `-----------------------------------------'
+ * BOOT: hold (don't tap) to enter the bootloader. Same physical key as the
+ * plug-in bootmagic key, so "top-left = boot" either way.
  * (the Swoop's RGB controls on the home row are dropped: the Atreus has no LEDs)
  */
 
 [RH] = LAYOUT(
-  _______, _______, DT_UP,   DT_DOWN, DT_PRNT,                     KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN,
+  BOOT_HLD, _______, DT_UP,  DT_DOWN, DT_PRNT,                     KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN,
   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                     KC_UNDS, KC_QUES, KC_PLUS, KC_LCBR, KC_RCBR,
   _______, _______, _______, KC_ESC,  _______, _______, _______,  KC_TILD, KC_DQUO, KC_PIPE, KC_LBRC, KC_RBRC,
   _______, _______, _______, _______, _______, _______, _______,  KC_BSPC, _______, _______, _______, _______
@@ -144,3 +151,15 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
   'L', 'L', 'L', 'L', 'L', 'L',      'R', 'R', 'R', 'R', 'R', 'R',
   'L', 'L', 'L', 'L', 'L', 'L',      'R', 'R', 'R', 'R', 'R', 'R'
 );
+
+bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    switch (keycode) {
+        case BOOT_HLD:
+            // only act once the hold is decided; a tap is swallowed
+            if (!record->tap.count && record->event.pressed) {
+                reset_keyboard();
+            }
+            return false;
+    }
+    return true;
+}
