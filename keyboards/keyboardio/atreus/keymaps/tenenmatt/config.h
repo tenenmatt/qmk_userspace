@@ -10,5 +10,7 @@
 
 #define ONESHOT_TIMEOUT 5000
 
-// bootmagic defaults to the top-left key (matrix 0,0): hold it while
-// plugging in to jump to the bootloader for flashing
+// bootmagic: hold the bottom-left key while plugging in to jump to the
+// bootloader for flashing. Matches the key Keyboardio's bootloader checks.
+#define BOOTMAGIC_ROW 3
+#define BOOTMAGIC_COLUMN 0

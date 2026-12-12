@@ -62,24 +62,25 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 /*
  * RH
  * ,----------------------------------.                ,----------------------------------.
- * | BOOT |      |dt_up |dt_dn |dt_pr |                |   ^  |   &  |   *  |   (  |   )  |
+ * |      |      |dt_up |dt_dn |dt_pr |                |   ^  |   &  |   *  |   (  |   )  |
  * |------+------+------+------+------|                |------+------+------+------+------|
  * |      |      |      |      |      |                |   _  |   ?  |   +  |   {  |   }  |
  * |------+------+------+------+------+------.  ,------+------+------+------+------+------|
  * |      |      |      | esc  |      |      |  |      |   ~  |   "  |   |  |   [  |   ]  |
  * |------+------+------+------+------+------|  |------+------+------+------+------+------|
- * |      |      |      |      |      |      |  |      | bspc |      |      |      |      |
+ * | BOOT |      |      |      |      |      |  |      | bspc |      |      |      |      |
  * `-----------------------------------------'  `-----------------------------------------'
  * BOOT: hold (don't tap) to enter the bootloader. Same physical key as the
- * plug-in bootmagic key, so "top-left = boot" either way.
+ * plug-in bootmagic key and Keyboardio's own bootloader key, so
+ * "bottom-left = boot" every way.
  * (the Swoop's RGB controls on the home row are dropped: the Atreus has no LEDs)
  */
 
 [RH] = LAYOUT(
-  BOOT_HLD, _______, DT_UP,  DT_DOWN, DT_PRNT,                     KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN,
+  _______, _______, DT_UP,   DT_DOWN, DT_PRNT,                     KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN,
   XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                     KC_UNDS, KC_QUES, KC_PLUS, KC_LCBR, KC_RCBR,
   _______, _______, _______, KC_ESC,  _______, _______, _______,  KC_TILD, KC_DQUO, KC_PIPE, KC_LBRC, KC_RBRC,
-  _______, _______, _______, _______, _______, _______, _______,  KC_BSPC, _______, _______, _______, _______
+  BOOT_HLD, _______, _______, _______, _______, _______, _______, KC_BSPC, _______, _______, _______, _______
 ),
 
 /*
