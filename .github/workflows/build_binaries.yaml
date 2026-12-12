@@ -16,5 +16,7 @@ jobs:
   publish:
     name: 'QMK Userspace Publish'
     uses: qmk/.github/.github/workflows/qmk_userspace_publish.yml@main
-    if: always() && !cancelled()
+    # only publish the 'latest' release from main; branch builds keep their
+    # firmware as a run artifact
+    if: always() && !cancelled() && github.ref == 'refs/heads/main'
     needs: build

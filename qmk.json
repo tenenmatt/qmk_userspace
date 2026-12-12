@@ -1,4 +1,13 @@
 {
     "userspace_version": "1.0",
-    "build_targets": []
+    "build_targets": [
+        [
+            "bluebell/swoop",
+            "tenenmatt"
+        ],
+        [
+            "keyboardio/atreus",
+            "tenenmatt"
+        ]
+    ]
 }
